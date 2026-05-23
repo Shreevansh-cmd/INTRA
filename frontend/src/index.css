@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #09090b; /* Zinc-950 */
+    color: #e4e4e7; /* Zinc-200 */
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #09090b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
+@layer components {
+  /* Flat clean card structure */
+  .glass-card {
+    @apply bg-surface-card border border-border rounded-xl;
+    box-shadow: 0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-200;
+  }
+  .glass-card-hover:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+    transform: translateY(-1px);
+  }
+
+  /* Flat muted texts instead of neons */
+  .neon-text {
+    color: #f4f4f5; /* zinc-100 */
+  }
+
+  .neon-text-blue {
+    color: #3b82f6;
+  }
+
+  /* Plain white text instead of cyber gradients */
+  .gradient-text {
+    color: #ffffff;
+  }
+
+  .gradient-text-green {
+    color: #10b981;
+  }
+
+  /* Simple clean borders */
+  .glow-border-cyan {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+  }
+
+  .glow-border-green {
+    border-color: rgba(16, 185, 129, 0.2) !important;
+  }
+
+  .glow-border-red {
+    border-color: rgba(239, 68, 68, 0.2) !important;
+  }
+
+  /* Ultra subtle grid */
+  .bg-grid {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.005) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.005) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Status live dot */
+  .status-live {
+    @apply inline-flex items-center gap-1.5 text-xs font-semibold;
+    color: #10b981;
+  }
+  .status-live::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #10b981;
+  }
+
+  /* Clean desaturated badges */
+  .badge-buy {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold tracking-wide uppercase;
+    background: rgba(16, 185, 129, 0.08);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.15);
+  }
+  .badge-sell {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold tracking-wide uppercase;
+    background: rgba(239, 68, 68, 0.08);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.15);
+  }
+  .badge-hold {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold tracking-wide uppercase;
+    background: rgba(245, 158, 11, 0.08);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.15);
+  }
+
+  /* Clean slate nav items */
+  .nav-item {
+    @apply flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-400 transition-all duration-150 cursor-pointer text-xs font-medium relative;
+  }
+  .nav-item:hover {
+    @apply text-zinc-100 bg-zinc-900/50;
+  }
+  .nav-item.active {
+    @apply text-zinc-100 bg-zinc-900 border border-zinc-800;
+  }
+
+  /* Chart candles */
+  .candle-bull {
+    fill: #10b981;
+    stroke: #10b981;
+  }
+  .candle-bear {
+    fill: #ef4444;
+    stroke: #ef4444;
+  }
+
+  /* JetBrains numbers */
+  .num {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Flat dark background */
+  .animated-bg {
+    background: #09090b;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Remove all glowing ambiance orb assets */
+.orb {
+  display: none !important;
+}
+.orb-cyan,
+.orb-blue,
+.orb-purple {
+  display: none !important;
+}
