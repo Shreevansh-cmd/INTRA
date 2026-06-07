@@ -282,7 +282,7 @@ export const mockCandleData: Candle[] = (() => {
       low: parseFloat(low.toFixed(2)),
       close: parseFloat(close.toFixed(2)),
       volume: Math.floor(Math.random() * 500000 + 100000),
-      timestamp: t.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+      timestamp: Math.floor(t.getTime() / 1000),
     })
     price = close
   }

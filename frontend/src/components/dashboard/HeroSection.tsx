@@ -88,7 +88,7 @@ export default function HeroSection() {
               <span className="text-zinc-500 text-xs num">{currentTime}</span>
             </div>
             <h1 className="text-xl font-bold text-zinc-100 mb-1">
-              Good afternoon, Arjun 👋
+              Good afternoon, Shreevansh
             </h1>
             <p className="text-zinc-500 text-xs">
               {currentDate} · Markets are performing{' '}

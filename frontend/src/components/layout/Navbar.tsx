@@ -5,11 +5,10 @@ import {
   Bell,
   ChevronDown,
   Sparkles,
-  Wifi,
-  RefreshCw,
 } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+import StreamStatusBadge from '@/components/ui/StreamStatusBadge'
 
 const tickerItems = [
   { symbol: 'NIFTY', value: '22,487.65', change: '+0.64%', up: true },
@@ -46,9 +45,9 @@ export default function Navbar({ activeSection }: NavbarProps) {
     <header className="flex-shrink-0 z-10">
       {/* Ticker */}
       <div className="bg-zinc-950 border-b border-white/[0.04] overflow-hidden h-8 flex items-center">
-        <div className="flex-shrink-0 px-3 bg-zinc-900 border-r border-white/[0.04] h-full flex items-center gap-1.5">
-          <Wifi size={10} className="text-emerald-500" />
-          <span className="text-[9px] font-bold text-zinc-400 tracking-widest">LIVE</span>
+        {/* Left pill: live stream status */}
+        <div className="flex-shrink-0 px-3 bg-zinc-900 border-r border-white/[0.04] h-full flex items-center">
+          <StreamStatusBadge showLabel={true} />
         </div>
         <div className="flex-1 overflow-hidden relative">
           <motion.div
@@ -67,10 +66,6 @@ export default function Navbar({ activeSection }: NavbarProps) {
               </span>
             ))}
           </motion.div>
-        </div>
-        <div className="flex-shrink-0 px-3 flex items-center gap-1 text-[9px] text-zinc-600 border-l border-white/[0.04]">
-          <RefreshCw size={8} className="animate-spin text-zinc-600" style={{ animationDuration: '3s' }} />
-          <span>Syncing</span>
         </div>
       </div>
 
@@ -134,10 +129,10 @@ export default function Navbar({ activeSection }: NavbarProps) {
           className="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-lg hover:bg-zinc-900 transition-all group"
         >
           <div className="w-7 h-7 rounded bg-zinc-800 border border-zinc-700 flex items-center justify-center text-xs font-semibold text-zinc-100">
-            AK
+            SS
           </div>
           <div className="hidden sm:block text-left">
-            <div className="text-xs font-medium text-zinc-200">Arjun Kumar</div>
+            <div className="text-xs font-medium text-zinc-200">Shreevansh</div>
             <div className="text-[8px] text-zinc-500 uppercase tracking-wider">Pro Trader</div>
           </div>
           <ChevronDown size={12} className="text-zinc-500 group-hover:text-zinc-300 transition-colors" />

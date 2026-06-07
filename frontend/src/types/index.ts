@@ -91,5 +91,5 @@ export interface Candle {
   low: number
   close: number
   volume: number
-  timestamp: string
+  timestamp: number
 }

@@ -9,11 +9,16 @@ import MarketOverview from '@/components/dashboard/MarketOverview'
 import ChartSection from '@/components/dashboard/ChartSection'
 import AIAssistantPanel from '@/components/dashboard/AIAssistantPanel'
 import MarketHeatmap from '@/components/dashboard/MarketHeatmap'
+import LiveMarketOverview from '@/components/dashboard/LiveMarketOverview'
+import MarketScanner from '@/components/dashboard/MarketScanner'
 
 export default function App() {
+  
   const [activeSection, setActiveSection] = useState('dashboard')
 
   return (
+    
+    
     <div className="flex h-screen bg-background text-zinc-200 overflow-hidden relative">
       {/* Very quiet background grid */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-[0.4]">
@@ -49,6 +54,12 @@ export default function App() {
               >
                 {/* Hero */}
                 <HeroSection />
+
+                {/* Live Market Overview */}
+                <LiveMarketOverview />
+
+                {/* Market Scanner */}
+                <MarketScanner />
 
                 {/* 3-column grid: main content + right sidebar */}
                 <div className="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-6">
